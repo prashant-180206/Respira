@@ -1,9 +1,75 @@
-:root {
-  --font-display:
-    Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
-  --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
-  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
-  --font-serif: Georgia, 'Times New Roman', serif;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+@import "nativewind/theme";
+
+@theme {
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+}
+
+/* Respira theme (nasal breathing app) - light primary */
+@layer theme {
+  :root {
+    --primary: 22 166 160;
+    --primary-foreground: 255 255 255;
+    --card: 255 255 255;
+    --secondary: 230 247 246;
+    --secondary-foreground: 17 126 122;
+    --background: 247 249 252;
+    --popover: 255 255 255;
+    --popover-foreground: 21 34 56;
+    --muted: 238 242 247;
+    --muted-foreground: 115 128 150;
+    --destructive: 214 92 99;
+    --foreground: 21 34 56;
+    --border: 232 237 243;
+    --input: 232 237 243;
+    --ring: 22 166 160;
+    --accent: 235 241 255;
+    --accent-foreground: 82 124 232;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: 43 196 189;
+      --primary-foreground: 15 23 34;
+      --card: 21 30 44;
+      --secondary: 21 53 54;
+      --secondary-foreground: 43 196 189;
+      --background: 15 23 34;
+      --popover: 21 30 44;
+      --popover-foreground: 242 245 249;
+      --muted: 24 34 51;
+      --muted-foreground: 167 179 195;
+      --destructive: 240 125 132;
+      --foreground: 242 245 249;
+      --border: 38 50 71;
+      --input: 38 50 71;
+      --accent: 27 39 66;
+      --accent-foreground: 122 155 255;
+      --ring: 43 196 189;
+    }
+  }
+
+}
+
+@theme inline {
+  --color-primary: rgb(var(--primary));
+  --color-primary-foreground: rgb(var(--primary-foreground));
+  --color-card: rgb(var(--card));
+  --color-secondary: rgb(var(--secondary));
+  --color-secondary-foreground: rgb(var(--secondary-foreground));
+  --color-background: rgb(var(--background));
+  --color-popover: rgb(var(--popover));
+  --color-popover-foreground: rgb(var(--popover-foreground));
+  --color-muted: rgb(var(--muted));
+  --color-muted-foreground: rgb(var(--muted-foreground));
+  --color-destructive: rgb(var(--destructive));
+  --color-foreground: rgb(var(--foreground));
+  --color-border: rgb(var(--border));
+  --color-input: rgb(var(--input));
+  --color-ring: rgb(var(--ring));
+  --color-accent: rgb(var(--accent));
+  --color-accent-foreground: rgb(var(--accent-foreground));
 }

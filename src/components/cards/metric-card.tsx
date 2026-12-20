@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Card } from '@/components/ui/surface';
-import { Label, Body, Mono } from '@/components/ui/typography';
+import { Card } from '@/components/common/surface';
+import { Label, Body, Mono } from '@/components/common/typography';
 import { useTheme } from '@/hooks/use-theme';
 import { Spacing } from '@/constants/theme';
 

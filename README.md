@@ -1,56 +1,124 @@
-# Welcome to your Expo app 👋
+# Respira
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Understand Your Body. Beyond Breathing.**
 
-## Get started
+Respira is a mobile app (Expo / React Native) that shows easy-to-understand breathing information from the **Respira nasal sensor**. The sensor measures breathing from the **left and right side of the nose** separately, and the app turns that into simple, readable insights.
 
-1. Install dependencies
+> **UI milestone (demo):** This version uses realistic mock/demo data only. No real sensor/Bluetooth connection, no backend, and no medical diagnosis.
 
-   ```bash
-   npm install
-   ```
+## What the app does (nasal sensor only)
 
-2. Start the app
+- **Home** – simple overview of your latest breathing check, left/right nose balance, last night's sleep breathing, and recent checks.
+- **Live** – a live breathing check screen showing left and right nose signals in real time (simulated), with start/pause/stop and a plain-language summary.
+- **Insights**
+  - **Breathing** – breaths per minute, breathing steadiness, breathing-in/out timing, and left/right nose balance.
+  - **Sleep breathing** – how breathing looked during sleep and short breathing slowdowns that were noticed.
+- **History** – past breathing checks and sleep recordings with easy details.
+- **Contact** – contact details for **Bhide Foundation for Sleep and Healthcare consultation**.
 
-   ```bash
-   npx expo start
-   ```
+## Easy-to-understand language
 
-In the output, you'll find options to open the app in a
+The app is designed for non-technical users. It avoids clinical jargon where possible and uses plain labels like:
+- "Breaths per minute" (instead of raw rate metrics)
+- "Breathing steadiness" (instead of regularity/variability jargon)
+- "Left / right nose balance" (relative signal balance)
+- "Breathing slowdowns noticed" (not a diagnosis)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+**Important:** Respira shows breathing information from the nasal sensor. It does **not** provide a medical diagnosis. For medical advice, contact a healthcare professional.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Tech stack
 
-## Get a fresh project
+- **Expo** (~58) + **React Native** (0.88) + **TypeScript**
+- **Expo Router** (file-based routing)
+- **gluestack-ui v5** (component system, NativeWind v5 / Tailwind v4 CSS-first) + custom app components
+- Mock/demo data services (ready to swap with real sensor/backend services later)
 
-When you're ready, run:
+## Project structure
 
-```bash
-npm run reset-project
+```text
+respira/
+├── src/
+│   ├── app/                    # Expo Router screens
+│   │   ├── _layout.tsx         # Root stack
+│   │   ├── (tabs)/             # Bottom tabs: Home, Live, Insights, History, Contact
+│   │   ├── insights/           # Breathing + Sleep breathing detail screens
+│   │   └── reports/            # Check details
+│   ├── components/
+│   │   ├── ui/                 # gluestack-ui v5 components (copy-paste, managed by CLI)
+│   │   ├── common/             # Reusable app UI (Screen, Card, Typography, Button, primitives)
+│   │   ├── cards/              # Metric/session/observation cards
+│   │   └── charts/             # Simple chart components (demo)
+│   ├── mocks/                  # Realistic demo data (dashboard, sessions)
+│   ├── types/                  # Shared TypeScript types
+│   ├── constants/              # Theme tokens + branding (Respira name/tagline/colors)
+│   └── hooks/                  # Theme hooks
+├── assets/                     # Images/icons
+├── plan/                       # Product prompt and project plan
+└── package.json
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Getting started
 
-### Other setup steps
+### Prerequisites
+- Node.js (LTS recommended)
+- pnpm
+- Expo tooling (`npx expo` / Expo Go or a dev build)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+### Install & run
 
-## Learn more
+```bash
+pnpm install
+pnpm start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Then:
+- `pnpm android` – run on Android
+- `pnpm ios` – run on iOS (macOS)
+- `pnpm web` – run on web
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## gluestack-ui v5 (components)
 
-## Join the community
+This project uses **gluestack-ui v5** (copy-paste component model). Components live in `src/components/ui/` and are added via the gluestack CLI.
 
-Join our community of developers creating universal apps.
+### Add / update gluestack components
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+# initialize (already configured for NativeWind v5)
+pnpm dlx gluestack-ui@latest init --use-pnpm --nativewind-v5 --path src/components/ui
+
+# add components
+pnpm dlx gluestack-ui@latest add button
+pnpm dlx gluestack-ui@latest add card
+pnpm dlx gluestack-ui@latest add text
+pnpm dlx gluestack-ui@latest add heading
+pnpm dlx gluestack-ui@latest add box
+pnpm dlx gluestack-ui@latest add hstack
+pnpm dlx gluestack-ui@latest add vstack
+pnpm dlx gluestack-ui@latest add badge
+pnpm dlx gluestack-ui@latest add progress
+pnpm dlx gluestack-ui@latest add divider
+pnpm dlx gluestack-ui@latest add icon
+pnpm dlx gluestack-ui@latest add pressable
+```
+
+> Note: gluestack-ui v5 uses Tailwind v4 (CSS-first). The CLI manages required config (e.g. `global.css`, `metro.config.js`, provider setup) for the selected styling engine.
+
+## Branding & theme
+
+- Brand/name/tagline and colors are centralized in `src/constants/theme.ts`.
+- Primary direction: clean, clinical-tech, light theme with Respira teal (`#16A6A0`).
+- Chart meaning is consistent (left = teal, right = blue).
+
+## Mock data & future integration
+
+- Screens read from typed mock modules in `src/mocks/` and types in `src/types/`.
+- To connect real data later, replace mock data sources with sensor/backend services behind the same shapes (keep UI components unchanged).
+
+## Contact
+
+**Bhide Foundation for Sleep and Healthcare consultation**  
+(See the in-app Contact tab for phone/email/website/address details.)
+
+## Disclaimer
+
+Respira is a breathing-information app for the nasal sensor. It is not a medical device diagnosis tool in this milestone and does not provide medical diagnosis. All displayed measurements in this build are demo data.

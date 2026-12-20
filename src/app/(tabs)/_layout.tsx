@@ -1,11 +1,12 @@
 import { Tabs } from 'expo-router';
-import { Platform, useColorScheme } from 'react-native';
+import { Platform } from 'react-native';
 import { SymbolView } from 'expo-symbols';
 import { Colors } from '@/constants/theme';
+import { useThemePreference } from '@/hooks/theme-context';
 
 export default function TabsLayout() {
-  const scheme = useColorScheme();
-  const c = Colors[scheme === 'dark' ? 'dark' : 'light'];
+  const { resolved } = useThemePreference();
+  const c = Colors[resolved];
   return (
     <Tabs
       screenOptions={{

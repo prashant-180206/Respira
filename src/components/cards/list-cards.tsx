@@ -1,9 +1,10 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { Card } from '@/components/ui/surface';
-import { Body, Label, Mono } from '@/components/ui/typography';
-import { Chip } from '@/components/ui/primitives';
+import { Card } from '@/components/common/surface';
+import { Body, Label, Mono } from '@/components/common/typography';
+import { Chip } from '@/components/common/primitives';
 import { Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { RespiratorySession, ReportItem } from '@/types';
 
 export function SessionCard({ session, onPress }: { session: RespiratorySession; onPress?: () => void }) {
@@ -55,12 +56,13 @@ export function ReportCard({ report, onPress }: { report: ReportItem; onPress?: 
 }
 
 export function ObservationCard({ text, tone }: { text: string; tone: 'success' | 'warning' | 'info' | 'danger' }) {
-  const map = { success: '#269B70', warning: '#D99A36', info: '#527CE8', danger: '#D65C63' } as const;
-  const bg = { success: '#EAF7F2', warning: '#FBF4E6', info: '#EBF1FF', danger: '#FBEDEE' } as const;
+  const t = useTheme();
+  const map = { success: t.success, warning: t.warning, info: t.secondary, danger: t.danger } as const;
+  const bg = { success: t.successSoft, warning: t.warningSoft, info: t.secondarySoft, danger: t.dangerSoft } as const;
   return (
     <View style={[styles.obs, { backgroundColor: bg[tone], borderColor: bg[tone] }]}>
       <View style={[styles.obsDot, { backgroundColor: map[tone] }]} />
-      <Label style={{ flex: 1, color: '#152238', lineHeight: 18 }}>{text}</Label>
+      <Label style={{ flex: 1, color: t.text, lineHeight: 18 }}>{text}</Label>
     </View>
   );
 }

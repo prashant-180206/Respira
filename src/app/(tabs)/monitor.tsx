@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader, ProgressBar, StatusDot } from '@/components/ui/primitives';
-import { Button } from '@/components/ui/button';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Heading, Body, Label, Mono } from '@/components/common/typography';
+import { Chip, SectionHeader, ProgressBar, StatusDot } from '@/components/common/primitives';
+import { Button } from '@/components/common/button';
 import { useTheme } from '@/hooks/use-theme';
 import { Radius, Spacing } from '@/constants/theme';
 import { waveformSeed } from '@/mocks/sessions';

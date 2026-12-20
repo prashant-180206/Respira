@@ -1,10 +1,10 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip } from '@/components/ui/primitives';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Heading, Body, Label, Mono } from '@/components/common/typography';
+import { Chip } from '@/components/common/primitives';
 import { useTheme } from '@/hooks/use-theme';
 import { Radius, Spacing } from '@/constants/theme';
 

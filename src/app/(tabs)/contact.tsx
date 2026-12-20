@@ -1,10 +1,10 @@
 import React from 'react';
 import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader, Divider } from '@/components/ui/primitives';
-import { useTheme } from '@/hooks/use-theme';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Heading, Body, Label } from '@/components/common/typography';
+import { Chip, SectionHeader, Divider } from '@/components/common/primitives';
+import { useTheme, useThemeMode } from '@/hooks/use-theme';
 import { Brand, Radius, Spacing } from '@/constants/theme';
 
 const CONTACT = {
@@ -18,6 +18,7 @@ const CONTACT = {
 
 export default function ContactScreen() {
   const t = useTheme();
+  const { preference, setPreference } = useThemeMode();
 
   const open = async (url: string) => {
     try {
@@ -62,6 +63,23 @@ export default function ContactScreen() {
           <InfoRow label="Address" value={CONTACT.address} />
           <Divider />
           <InfoRow label="Hours" value={CONTACT.hours} />
+        </Card>
+      </View>
+
+      <View style={{ marginTop: Spacing.six }}>
+        <SectionHeader title="App appearance" subtitle="Choose light or dark mode" />
+        <Card>
+          <View style={styles.themeRow}>
+            {(['system', 'light', 'dark'] as const).map((opt) => {
+              const active = preference === opt;
+              const label = opt === 'system' ? 'System' : opt === 'light' ? 'Light' : 'Dark';
+              return (
+                <Pressable key={opt} onPress={() => setPreference(opt)} style={[styles.themeChip, { backgroundColor: active ? t.primary : t.backgroundElement, borderColor: active ? t.primary : t.border }]}>
+                  <Label style={{ color: active ? t.white : t.textSecondary }} weight="600">{label}</Label>
+                </Pressable>
+              );
+            })}
+          </View>
         </Card>
       </View>
 
@@ -132,4 +150,6 @@ const styles = StyleSheet.create({
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 24 },
   logo: { width: 56, height: 56, borderRadius: 16, alignItems: 'center', justifyContent: 'center', borderWidth: 1, marginRight: Spacing.three },
   actionBtn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: Radius.md },
+  themeRow: { flexDirection: 'row', gap: Spacing.two },
+  themeChip: { flex: 1, paddingVertical: 10, borderRadius: Radius.md, borderWidth: 1, alignItems: 'center' },
 });

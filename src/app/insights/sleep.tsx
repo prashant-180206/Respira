@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader, Divider, ProgressBar } from '@/components/ui/primitives';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Heading, Body, Label, Mono } from '@/components/common/typography';
+import { Chip, SectionHeader, Divider, ProgressBar } from '@/components/common/primitives';
 import { MetricCard } from '@/components/cards/metric-card';
 import { BarChart } from '@/components/charts/simple-charts';
 import { useTheme } from '@/hooks/use-theme';

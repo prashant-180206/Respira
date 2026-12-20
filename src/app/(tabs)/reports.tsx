@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Body, Label } from '@/components/ui/typography';
-import { SectionHeader } from '@/components/ui/primitives';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Body, Label } from '@/components/common/typography';
+import { SectionHeader } from '@/components/common/primitives';
 import { SessionCard } from '@/components/cards/list-cards';
 import { useTheme } from '@/hooks/use-theme';
 import { Radius, Spacing } from '@/constants/theme';

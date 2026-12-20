@@ -1,7 +1,11 @@
 import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { useThemePreference } from '@/hooks/theme-context';
 
 export function useTheme() {
-  const scheme = useColorScheme();
-  return Colors[scheme === 'dark' ? 'dark' : 'light'];
+  const { resolved } = useThemePreference();
+  return Colors[resolved];
+}
+
+export function useThemeMode() {
+  return useThemePreference();
 }

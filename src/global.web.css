@@ -1,0 +1,41 @@
+@layer theme {
+  :root.dark {
+    --primary: 43 196 189;
+    --primary-foreground: 15 23 34;
+    --card: 21 30 44;
+    --secondary: 21 53 54;
+    --secondary-foreground: 43 196 189;
+    --background: 15 23 34;
+    --popover: 21 30 44;
+    --popover-foreground: 242 245 249;
+    --muted: 24 34 51;
+    --muted-foreground: 167 179 195;
+    --destructive: 240 125 132;
+    --foreground: 242 245 249;
+    --border: 38 50 71;
+    --input: 38 50 71;
+    --accent: 27 39 66;
+    --accent-foreground: 122 155 255;
+    --ring: 43 196 189;
+  }
+
+  :root.light {
+    --primary: 22 166 160;
+    --primary-foreground: 255 255 255;
+    --card: 255 255 255;
+    --secondary: 230 247 246;
+    --secondary-foreground: 17 126 122;
+    --background: 247 249 252;
+    --popover: 255 255 255;
+    --popover-foreground: 21 34 56;
+    --muted: 238 242 247;
+    --muted-foreground: 115 128 150;
+    --destructive: 214 92 99;
+    --foreground: 21 34 56;
+    --border: 232 237 243;
+    --input: 232 237 243;
+    --ring: 22 166 160;
+    --accent: 235 241 255;
+    --accent-foreground: 82 124 232;
+  }
+}

@@ -1,10 +1,10 @@
 import React from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
-import { Screen } from '@/components/ui/screen';
-import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader, ProgressBar } from '@/components/ui/primitives';
+import { Screen } from '@/components/common/screen';
+import { Card } from '@/components/common/surface';
+import { Title, Heading, Body, Label, Mono } from '@/components/common/typography';
+import { Chip, SectionHeader, ProgressBar } from '@/components/common/primitives';
 import { MetricCard } from '@/components/cards/metric-card';
 import { ObservationCard, SessionCard } from '@/components/cards/list-cards';
 import { useTheme } from '@/hooks/use-theme';
@@ -98,7 +98,7 @@ export default function HomeScreen() {
               const h = ((p.value - 10) / 8) * 100;
               return (
                 <View key={p.day} style={styles.barCol}>
-                  <View style={styles.barTrack}>
+                  <View style={[styles.barTrack, { backgroundColor: t.backgroundElement }]}>
                     <View style={[styles.barFill, { height: `${Math.max(10, h)}%`, backgroundColor: t.primary }]} />
                   </View>
                   <Label muted style={{ marginTop: 6 }}>{p.day}</Label>
@@ -141,6 +141,6 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4, marginRight: 6 },
   chartRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', height: 180 },
   barCol: { alignItems: 'center', flex: 1 },
-  barTrack: { height: 130, width: 18, borderRadius: 999, backgroundColor: '#EEF2F7', justifyContent: 'flex-end', overflow: 'hidden' },
+  barTrack: { height: 130, width: 18, borderRadius: 999, justifyContent: 'flex-end', overflow: 'hidden' },
   barFill: { width: '100%', borderRadius: 999 },
 });
