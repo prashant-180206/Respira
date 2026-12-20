@@ -3,21 +3,14 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Screen } from '@/components/ui/screen';
 import { Card } from '@/components/ui/surface';
-import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader } from '@/components/ui/primitives';
-import { SessionCard, ReportCard } from '@/components/cards/list-cards';
+import { Title, Body, Label } from '@/components/ui/typography';
+import { SectionHeader } from '@/components/ui/primitives';
+import { SessionCard } from '@/components/cards/list-cards';
 import { useTheme } from '@/hooks/use-theme';
 import { Radius, Spacing } from '@/constants/theme';
 import { respiratorySessions } from '@/mocks/sessions';
-import type { ReportItem } from '@/types';
 
-const reports: ReportItem[] = [
-  { id: 'r1', title: 'Daily health summary', period: 'Dec 20, 2026', type: 'Daily', summary: 'Respiratory rate stable at 14.2 bpm. No overnight recording today. HRV unavailable.' },
-  { id: 'r2', title: 'Weekly respiratory report', period: 'Dec 14 – Dec 20, 2026', type: 'Weekly', summary: 'Average 14.3 bpm, regularity 89%. 3 overnight recordings, 10 flagged events total (demo).' },
-  { id: 'r3', title: 'Monthly trends report', period: 'December 2026', type: 'Monthly', summary: 'Breathing rate trend stable. Lab HOMA-IR 2.1 (calculated from lab inputs). ' },
-];
-
-const filters = ['All', 'Breathing', 'Overnight', 'Relaxation'] as const;
+const filters = ['All', 'Breathing check', 'Overnight sleep'] as const;
 
 export default function ReportsScreen() {
   const t = useTheme();
@@ -26,24 +19,17 @@ export default function ReportsScreen() {
 
   return (
     <Screen>
-      <View style={styles.rowBetween}>
-        <View>
-          <Label muted>REPORTS</Label>
-          <Title style={{ marginTop: 2 }}>History & reports</Title>
-        </View>
-        <Pressable onPress={() => router.push('/reports/preview')} style={({pressed})=>[styles.previewBtn,{backgroundColor:t.primarySoft, opacity:pressed?0.8:1}]}>
-          <Label style={{ color: t.primaryDark }} weight="600">PDF preview</Label>
-        </Pressable>
-      </View>
-      <Body muted style={{ marginTop: 6 }}>Review sessions, trends, and export-ready report layouts (demo).</Body>
+      <Label muted>HISTORY</Label>
+      <Title style={{ marginTop: 2 }}>Your past checks</Title>
+      <Body muted style={{ marginTop: 6 }}>See your previous breathing checks and sleep recordings. (Demo)</Body>
+
+      <Card style={{ marginTop: Spacing.five, backgroundColor: t.primarySoft, borderColor: t.primarySoft }}>
+        <Body weight="600" style={{ color: t.primaryDark }}>Simple tip</Body>
+        <Label style={{ color: t.textSecondary, marginTop: 4, lineHeight: 18 }}>Tap a check to see easy details like breaths per minute, steadiness, and left/right nose balance.</Label>
+      </Card>
 
       <View style={{ marginTop: Spacing.five }}>
-        <SectionHeader title="Generated reports" subtitle="Demo report layouts" />
-        {reports.map((r) => <ReportCard key={r.id} report={r} onPress={() => router.push('/reports/preview')} />)}
-      </View>
-
-      <View style={{ marginTop: Spacing.five }}>
-        <SectionHeader title="Session history" subtitle="All recorded sessions (demo)" />
+        <SectionHeader title="Saved checks" subtitle="Demo history" />
         <View style={styles.filterRow}>
           {filters.map((f) => {
             const active = filter === f;
@@ -58,7 +44,7 @@ export default function ReportsScreen() {
           <SessionCard key={s.id} session={s} onPress={() => router.push({ pathname: '/reports/[id]', params: { id: s.id } })} />
         ))}
         {filtered.length === 0 && (
-          <Card><Body muted>No sessions for this filter.</Body></Card>
+          <Card><Body muted>No checks found for this filter.</Body></Card>
         )}
       </View>
     </Screen>
@@ -66,8 +52,6 @@ export default function ReportsScreen() {
 }
 
 const styles = StyleSheet.create({
-  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  previewBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.md },
   filterRow: { flexDirection: 'row', gap: Spacing.two, marginBottom: Spacing.three, flexWrap: 'wrap' },
   filterChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1 },
 });

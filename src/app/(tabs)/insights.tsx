@@ -9,10 +9,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { Radius, Spacing } from '@/constants/theme';
 
 const items = [
-  { key: 'respiratory', title: 'Respiratory', desc: 'Breathing rate, regularity, and left/right nasal comparison.', badge: 'Live + history', route: '/insights/respiratory', colorKey: 'chartLeft' as const },
-  { key: 'sleep', title: 'Sleep', desc: 'Overnight breathing summary and possible airflow reduction events.', badge: 'Overnight', route: '/insights/sleep', colorKey: 'chartEvent' as const },
-  { key: 'hrv', title: 'HRV & Recovery', desc: 'Heart rate variability from compatible ECG/PPG devices.', badge: 'External device', route: '/insights/hrv', colorKey: 'chartHrv' as const },
-  { key: 'metabolic', title: 'Metabolic Health', desc: 'Lab results, HOMA-IR calculation, and historical trends.', badge: 'Lab-based', route: '/insights/metabolic', colorKey: 'chartMetabolic' as const },
+  { key: 'respiratory', title: 'Breathing', desc: 'See how fast you breathe, how steady it is, and which side of your nose is doing more work.', badge: 'Nasal sensor', route: '/insights/respiratory', colorKey: 'chartLeft' as const },
+  { key: 'sleep', title: 'Sleep breathing', desc: 'See how your breathing was during sleep and notice any short slowdowns.', badge: 'Overnight', route: '/insights/sleep', colorKey: 'chartEvent' as const },
 ];
 
 export default function InsightsScreen() {
@@ -20,8 +18,8 @@ export default function InsightsScreen() {
   return (
     <Screen>
       <Label muted>INSIGHTS</Label>
-      <Title style={{ marginTop: 2 }}>Health analytics</Title>
-      <Body muted style={{ marginTop: 6 }}>Explore respiratory, sleep, HRV, and metabolic information. All values shown are demo data.</Body>
+      <Title style={{ marginTop: 2 }}>Your breathing insights</Title>
+      <Body muted style={{ marginTop: 6 }}>Simple information from your nasal sensor. All values shown here are demo data.</Body>
 
       <View style={{ marginTop: Spacing.five }}>
         {items.map((item) => (
@@ -47,10 +45,10 @@ export default function InsightsScreen() {
         ))}
       </View>
 
-      <Card style={{ marginTop: Spacing.two, backgroundColor: t.secondarySoft, borderColor: t.secondarySoft }}>
-        <Body weight="600" style={{ color: t.secondary }}>About these insights</Body>
+      <Card style={{ marginTop: Spacing.two, backgroundColor: t.primarySoft, borderColor: t.primarySoft }}>
+        <Body weight="600" style={{ color: t.primaryDark }}>Only about your nasal sensor</Body>
         <Label style={{ color: t.textSecondary, marginTop: 6, lineHeight: 18 }}>
-          Respiratory insights come from the nasal pressure sensor (demo). HRV requires a compatible ECG/PPG device. Metabolic values come from lab inputs. No screen provides a diagnosis.
+          This app focuses on breathing through your nose. It uses the Respira nasal sensor to show easy-to-understand breathing information. It does not give a medical diagnosis.
         </Label>
       </Card>
     </Screen>

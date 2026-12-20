@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { Screen } from '@/components/ui/screen';
 import { Card } from '@/components/ui/surface';
 import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
@@ -33,7 +33,7 @@ export default function MonitorScreen() {
   const mm = String(Math.floor(seconds / 60)).padStart(2, '0');
   const ss = String(seconds % 60).padStart(2, '0');
   const statusColor = conn === 'connected' ? t.success : conn === 'connecting' || conn === 'searching' ? t.warning : conn === 'lost' ? t.danger : t.textSecondary;
-  const statusLabel = ({ disconnected: 'Disconnected', searching: 'Searching', connecting: 'Connecting', connected: 'Connected', lost: 'Connection lost' } as const)[conn];
+  const statusLabel = ({ disconnected: 'Not connected', searching: 'Looking for sensor', connecting: 'Connecting', connected: 'Connected', lost: 'Connection lost' } as const)[conn];
 
   const simulateConnect = () => {
     if (conn === 'connected') { setConn('disconnected'); setRec('idle'); return; }
@@ -42,80 +42,83 @@ export default function MonitorScreen() {
     setTimeout(() => setConn('connected'), 1900);
   };
   const start = () => { if (conn !== 'connected') return; setSeconds(0); setRec('recording'); };
-  const stop = () => Alert.alert('Stop recording?', 'This will end the current simulated session.', [
+  const stop = () => Alert.alert('Stop this check?', 'This will end the current breathing check.', [
     { text: 'Cancel', style: 'cancel' },
     { text: 'Stop', style: 'destructive', onPress: () => setRec('completed') },
   ]);
 
   const leftNow = waveform[waveform.length - 1]?.left ?? 0;
   const rightNow = waveform[waveform.length - 1]?.right ?? 0;
+  const breathingNow = rec === 'idle' ? '—' : '14';
+  const quality = conn === 'connected' ? 'Good' : '—';
 
   return (
     <Screen>
       <View style={styles.headerRow}>
         <View>
-          <Label muted>LIVE MONITOR</Label>
-          <Title style={{ marginTop: 2 }}>Bilateral breathing</Title>
+          <Label muted>LIVE CHECK</Label>
+          <Title style={{ marginTop: 2 }}>Nasal breathing</Title>
         </View>
-        <Chip label={rec === 'recording' ? 'Recording' : rec === 'paused' ? 'Paused' : rec === 'completed' ? 'Completed' : 'Idle'} tone={rec === 'recording' ? 'success' : rec === 'paused' ? 'warning' : 'default'} />
+        <Chip label={rec === 'recording' ? 'Recording' : rec === 'paused' ? 'Paused' : rec === 'completed' ? 'Finished' : 'Ready'} tone={rec === 'recording' ? 'success' : rec === 'paused' ? 'warning' : 'default'} />
       </View>
-      <Label muted style={{ marginTop: 6 }}>Demo simulation · not real sensor data</Label>
+      <Body muted style={{ marginTop: 6 }}>See how you are breathing through your left and right nose in real time. (Demo)</Body>
 
       <Card style={{ marginTop: Spacing.four }}>
         <View style={styles.rowBetween}>
           <View>
             <Heading>Respira Nasal Sensor</Heading>
-            <Label muted style={{ marginTop: 4 }}>Independent left/right pressure channels</Label>
+            <Label muted style={{ marginTop: 4 }}>Measures left and right nose breathing</Label>
           </View>
           <StatusDot color={statusColor} label={statusLabel} />
         </View>
         <View style={styles.rowBetween}>
           <Label muted style={{ marginTop: Spacing.three }}>Signal quality</Label>
-          <Label muted style={{ marginTop: Spacing.three }}>{conn === 'connected' ? 'Good' : '—'}</Label>
+          <Label muted style={{ marginTop: Spacing.three }}>{quality}</Label>
         </View>
         <View style={{ marginTop: 6 }}><ProgressBar value={conn === 'connected' ? 86 : conn === 'connecting' ? 40 : 0} color={conn === 'connected' ? t.success : t.warning} /></View>
         <View style={{ flexDirection: 'row', gap: Spacing.two, marginTop: Spacing.four }}>
-          <Button label={conn === 'connected' ? 'Disconnect (sim)' : conn === 'searching' || conn === 'connecting' ? 'Connecting…' : 'Connect (sim)'} onPress={simulateConnect} variant="secondary" size="sm" disabled={conn === 'searching' || conn === 'connecting'} />
-          <Button label="Simulate lost" onPress={() => { setConn('lost'); setRec('idle'); }} variant="outline" size="sm" />
+          <Button label={conn === 'connected' ? 'Disconnect (demo)' : conn === 'searching' || conn === 'connecting' ? 'Connecting…' : 'Connect sensor (demo)'} onPress={simulateConnect} variant="secondary" size="sm" disabled={conn === 'searching' || conn === 'connecting'} />
+          <Button label="Simulate issue" onPress={() => { setConn('lost'); setRec('idle'); }} variant="outline" size="sm" />
         </View>
       </Card>
 
       <View style={[styles.statsRow, { marginTop: Spacing.four }]}>
-        <MiniStat label="Duration" value={`${mm}:${ss}`} />
-        <MiniStat label="Breath rate" value={rec === 'idle' ? '—' : '14'} unit="bpm" />
-        <MiniStat label="Quality" value={conn === 'connected' ? 'Good' : '—'} />
+        <MiniStat label="Time" value={`${mm}:${ss}`} />
+        <MiniStat label="Breaths/min" value={breathingNow} />
+        <MiniStat label="Signal" value={quality} />
       </View>
 
       <Card style={{ marginTop: Spacing.four }}>
         <View style={styles.rowBetween}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}><View style={[styles.legendDot,{backgroundColor:t.chartLeft}]} /><Body weight="600">Left nostril</Body></View>
-          <Mono style={{ color: t.chartLeft }}>{leftNow.toFixed(1)}</Mono>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}><View style={[styles.legendDot,{backgroundColor:t.chartLeft}]} /><Body weight="600">Left side</Body></View>
+          <Mono style={{ color: t.chartLeft }}>{leftNow.toFixed(0)}</Mono>
         </View>
         <Waveform data={waveform.map(p => p.left)} color={t.chartLeft} bg={t.backgroundElement} />
-        <Label muted>Relative pressure signal (demo)</Label>
+        <Label muted>Breathing signal from left nose (demo)</Label>
       </Card>
 
       <Card style={{ marginTop: Spacing.three }}>
         <View style={styles.rowBetween}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}><View style={[styles.legendDot,{backgroundColor:t.chartRight}]} /><Body weight="600">Right nostril</Body></View>
-          <Mono style={{ color: t.chartRight }}>{rightNow.toFixed(1)}</Mono>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}><View style={[styles.legendDot,{backgroundColor:t.chartRight}]} /><Body weight="600">Right side</Body></View>
+          <Mono style={{ color: t.chartRight }}>{rightNow.toFixed(0)}</Mono>
         </View>
         <Waveform data={waveform.map(p => p.right)} color={t.chartRight} bg={t.backgroundElement} />
-        <Label muted>Relative pressure signal (demo)</Label>
+        <Label muted>Breathing signal from right nose (demo)</Label>
       </Card>
 
       <Card style={{ marginTop: Spacing.three }}>
-        <SectionHeader title="Breathing indicators" subtitle="Derived from simulated signal" />
-        <View style={styles.rowBetween}><Label muted>Inhalation</Label><Mono>1.8 s</Mono></View>
+        <SectionHeader title="What this means" subtitle="Simple breathing guide" />
+        <View style={styles.rowBetween}><Label muted>Breathing in</Label><Mono>about 1.8 sec</Mono></View>
         <View style={{ height: Spacing.two }} />
-        <View style={styles.rowBetween}><Label muted>Exhalation</Label><Mono>2.4 s</Mono></View>
+        <View style={styles.rowBetween}><Label muted>Breathing out</Label><Mono>about 2.4 sec</Mono></View>
         <View style={{ height: Spacing.two }} />
-        <View style={styles.rowBetween}><Label muted>Left / right balance</Label><Mono style={{ color: t.chartLeft }}>58%</Mono><Mono muted> / </Mono><Mono style={{ color: t.chartRight }}>42%</Mono></View>
+        <View style={styles.rowBetween}><Label muted>More air from</Label><Label weight="600" style={{ color: t.primary }}>Left side (58%)</Label></View>
+        <Label muted style={{ marginTop: Spacing.three, lineHeight: 18 }}>It's normal for one side of the nose to be a bit more open than the other.</Label>
       </Card>
 
       <View style={{ marginTop: Spacing.five, gap: Spacing.three }}>
         {rec === 'idle' || rec === 'completed' ? (
-          <Button label={conn === 'connected' ? 'Start recording' : 'Connect sensor to start'} onPress={start} disabled={conn !== 'connected'} />
+          <Button label={conn === 'connected' ? 'Start breathing check' : 'Connect sensor to start'} onPress={start} disabled={conn !== 'connected'} />
         ) : null}
         {rec === 'recording' ? (
           <View style={{ flexDirection: 'row', gap: Spacing.three }}>
@@ -133,10 +136,10 @@ export default function MonitorScreen() {
 
       {rec === 'completed' ? (
         <Card style={{ marginTop: Spacing.four, borderColor: t.primarySoft, backgroundColor: t.primarySoft }}>
-          <Heading style={{ color: t.primaryDark }}>Session complete (demo)</Heading>
-          <Label style={{ color: t.textSecondary, marginTop: 4 }}>Duration {mm}:{ss} · Avg 14 bpm · Balance 58/42 · Quality Good</Label>
+          <Heading style={{ color: t.primaryDark }}>Check finished (demo)</Heading>
+          <Label style={{ color: t.textSecondary, marginTop: 4, lineHeight: 18 }}>Time {mm}:{ss} · 14 breaths/min · Left 58% / Right 42% · Signal Good</Label>
           <View style={{ flexDirection: 'row', gap: Spacing.two, marginTop: Spacing.three }}>
-            <Button label="Save session" onPress={() => { Alert.alert('Saved (demo)', 'Session stored in demo state for this milestone.'); setRec('idle'); setSeconds(0); }} size="sm" />
+            <Button label="Save" onPress={() => { Alert.alert('Saved (demo)', 'This breathing check was saved for demo.'); setRec('idle'); setSeconds(0); }} size="sm" />
             <Button label="Discard" onPress={() => { setRec('idle'); setSeconds(0); }} variant="outline" size="sm" />
           </View>
         </Card>
@@ -147,14 +150,13 @@ export default function MonitorScreen() {
   );
 }
 
-function MiniStat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+function MiniStat({ label, value }: { label: string; value: string }) {
   const t = useTheme();
   return (
     <View style={[styles.miniStat, { backgroundColor: t.surface, borderColor: t.border }]}>
       <Label muted>{label}</Label>
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', marginTop: 4 }}>
         <Mono style={{ fontSize: 20, color: t.text }}>{value}</Mono>
-        {unit ? <Label muted style={{ marginLeft: 4, marginBottom: 2 }}>{unit}</Label> : null}
       </View>
     </View>
   );

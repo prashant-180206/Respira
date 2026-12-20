@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { Screen } from '@/components/ui/screen';
 import { Card } from '@/components/ui/surface';
 import { Title, Heading, Body, Label, Mono } from '@/components/ui/typography';
-import { Chip, SectionHeader, ProgressBar, Divider } from '@/components/ui/primitives';
+import { Chip, SectionHeader, ProgressBar } from '@/components/ui/primitives';
 import { MetricCard } from '@/components/cards/metric-card';
 import { ObservationCard, SessionCard } from '@/components/cards/list-cards';
 import { useTheme } from '@/hooks/use-theme';
@@ -24,19 +24,19 @@ export default function HomeScreen() {
           <Title style={{ marginTop: 2 }}>{d.user.name}</Title>
           <Label muted style={{ marginTop: 4 }}>{d.dateLabel}</Label>
         </View>
-        <Pressable onPress={() => router.push('/(tabs)/profile')} style={[styles.avatar, { backgroundColor: t.primarySoft, borderColor: t.primary }]}>
+        <View style={[styles.avatar, { backgroundColor: t.primarySoft, borderColor: t.primary }]}>
           <Body weight="600" style={{ color: t.primaryDark }}>{d.user.avatar}</Body>
-        </Pressable>
+        </View>
       </View>
 
-      <Label muted style={styles.demoBanner}>Demo data · For illustration only</Label>
+      <Label muted style={{ marginTop: Spacing.three }}>Sample data shown for demo</Label>
 
       <Card style={{ marginTop: Spacing.four }}>
         <View style={styles.rowBetween}>
           <View style={{ flex: 1 }}>
             <Label muted>NASAL SENSOR</Label>
             <Heading style={{ marginTop: 4 }}>{d.device.name}</Heading>
-            <Label muted style={{ marginTop: 4 }}>Last sync: {d.device.lastSync}</Label>
+            <Label muted style={{ marginTop: 4 }}>Last connected: {d.device.lastSync}</Label>
           </View>
           <Chip label="Connected" tone="success" />
         </View>
@@ -47,39 +47,39 @@ export default function HomeScreen() {
             <Label muted style={{ marginTop: 4 }}>{d.device.batteryPct}%</Label>
           </View>
           <Pressable onPress={() => router.push('/(tabs)/monitor')} style={({pressed})=>[styles.smallAction,{backgroundColor:t.primary, opacity:pressed?0.85:1}]}>
-            <Label style={{ color: t.white }} weight="600">Open Monitor</Label>
+            <Label style={{ color: t.white }} weight="600">Start check</Label>
           </Pressable>
         </View>
       </Card>
 
       <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="Respiratory overview" subtitle="Latest breathing summary" right={<LinkText onPress={() => router.push('/insights/respiratory')} />} />
+        <SectionHeader title="Your breathing" subtitle="From your last check" right={<LinkText onPress={() => router.push('/insights/respiratory')} />} />
         <View style={styles.metricGrid}>
-          <MetricCard label="Avg breathing rate" value={d.respiratory.avgRate} unit="bpm" note="Resting range (demo)" accent={t.primary} />
-          <MetricCard label="Regularity" value={`${d.respiratory.regularity}%`} note="Last session" accent={t.success} />
+          <MetricCard label="Breaths per minute" value={d.breathing.breathsPerMin} unit="bpm" note="Normal resting pace (demo)" accent={t.primary} />
+          <MetricCard label="Breathing steadiness" value={`${d.breathing.regularity}%`} note="How even your breathing was" accent={t.success} />
         </View>
         <Card style={{ marginTop: Spacing.three }}>
           <View style={styles.rowBetween}>
-            <Label muted>Left / right distribution</Label>
-            <Mono>{d.respiratory.leftPct}% / {d.respiratory.rightPct}%</Mono>
+            <Label muted>Left / right nose balance</Label>
+            <Mono>{d.breathing.leftPct}% / {d.breathing.rightPct}%</Mono>
           </View>
           <View style={styles.balanceBar}>
-            <View style={{ flex: d.respiratory.leftPct, backgroundColor: t.chartLeft }} />
-            <View style={{ flex: d.respiratory.rightPct, backgroundColor: t.chartRight }} />
+            <View style={{ flex: d.breathing.leftPct, backgroundColor: t.chartLeft }} />
+            <View style={{ flex: d.breathing.rightPct, backgroundColor: t.chartRight }} />
           </View>
           <View style={styles.rowBetween}>
-            <View style={styles.legendItem}><View style={[styles.dot,{backgroundColor:t.chartLeft}]} /><Label muted>Left nostril</Label></View>
-            <View style={styles.legendItem}><View style={[styles.dot,{backgroundColor:t.chartRight}]} /><Label muted>Right nostril</Label></View>
+            <View style={styles.legendItem}><View style={[styles.dot,{backgroundColor:t.chartLeft}]} /><Label muted>Left side</Label></View>
+            <View style={styles.legendItem}><View style={[styles.dot,{backgroundColor:t.chartRight}]} /><Label muted>Right side</Label></View>
           </View>
-          <Label muted style={{ marginTop: Spacing.three }}>Last session: {d.respiratory.lastSession}</Label>
+          <Body muted style={{ marginTop: Spacing.three, lineHeight: 22 }}>{d.breathing.summary}</Body>
         </Card>
       </View>
 
       <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="Sleep overview" subtitle="Last overnight recording" right={<LinkText onPress={() => router.push('/insights/sleep')} />} />
+        <SectionHeader title="Last night's sleep" subtitle="Breathing during sleep" right={<LinkText onPress={() => router.push('/insights/sleep')} />} />
         <View style={styles.metricGrid}>
-          <MetricCard label="Recording duration" value={d.sleep.durationHrs} unit="hrs" note="Valid overnight signal" />
-          <MetricCard label="Possible events" value={d.sleep.events} note="Airflow reductions (demo)" accent={t.warning} />
+          <MetricCard label="Recording time" value={d.sleep.durationHrs} unit="hrs" note="Sensor worn while sleeping" />
+          <MetricCard label="Breathing slowdowns" value={d.sleep.events} note="Short pauses/slowdowns noticed" accent={t.warning} />
         </View>
         <Card style={{ marginTop: Spacing.three }}>
           <View style={styles.rowBetween}>
@@ -91,36 +91,11 @@ export default function HomeScreen() {
       </View>
 
       <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="HRV overview" subtitle="External ECG/PPG required" right={<LinkText onPress={() => router.push('/insights/hrv')} />} />
-        <View style={styles.metricGrid}>
-          <MetricCard label="RMSSD" value={d.hrv.rmssd} unit="ms" note={d.hrv.trend} accent={t.chartHrv} />
-          <MetricCard label="Resting HR" value={d.hrv.restingHr} unit="bpm" note="From mock device" accent={t.chartHeart} />
-        </View>
-        <Card style={{ marginTop: Spacing.three, backgroundColor: t.secondarySoft, borderColor: t.secondarySoft }}>
-          <Body weight="600" style={{ color: t.secondary }}>No cardiac device connected</Body>
-          <Label style={{ color: t.textSecondary, marginTop: 4, lineHeight: 18 }}>HRV needs heartbeat timing from a compatible ECG/PPG device. Nasal pressure cannot calculate HRV.</Label>
-        </Card>
-      </View>
-
-      <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="Metabolic overview" subtitle="Lab-derived values" right={<LinkText onPress={() => router.push('/insights/metabolic')} />} />
-        <View style={styles.metricGrid}>
-          <MetricCard label="Fasting glucose" value={d.metabolic.glucose} unit="mg/dL" note={`Lab date: ${d.metabolic.date}`} />
-          <MetricCard label="HOMA-IR" value={((d.metabolic.glucose * d.metabolic.insulin) / 405).toFixed(1)} note="Calculated from lab inputs" accent={t.chartMetabolic} />
-        </View>
-        <Card style={{ marginTop: Spacing.three }}>
-          <View style={styles.rowBetween}><Label muted>Fasting insulin</Label><Mono>{d.metabolic.insulin} µIU/mL</Mono></View>
-          <Divider />
-          <View style={styles.rowBetween}><Label muted>HbA1c</Label><Mono>{d.metabolic.hba1c}%</Mono></View>
-        </Card>
-      </View>
-
-      <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="Weekly breathing trend" subtitle="Average breaths per minute (demo)" />
+        <SectionHeader title="This week at a glance" subtitle="Breaths per minute (demo)" />
         <Card>
           <View style={styles.chartRow}>
             {d.weeklyBreathing.map((p) => {
-              const h = ((p.value - 12) / 4) * 100;
+              const h = ((p.value - 10) / 8) * 100;
               return (
                 <View key={p.day} style={styles.barCol}>
                   <View style={styles.barTrack}>
@@ -136,12 +111,12 @@ export default function HomeScreen() {
       </View>
 
       <View style={{ marginTop: Spacing.six }}>
-        <SectionHeader title="Important observations" subtitle="Based on demo data" />
+        <SectionHeader title="What we noticed" subtitle="Simple notes from demo data" />
         {d.observations.map((o) => <ObservationCard key={o.id} text={o.text} tone={o.tone} />)}
       </View>
 
       <View style={{ marginTop: Spacing.six, marginBottom: Spacing.four }}>
-        <SectionHeader title="Recent sessions" right={<LinkText onPress={() => router.push('/(tabs)/reports')} />} />
+        <SectionHeader title="Recent checks" right={<LinkText onPress={() => router.push('/(tabs)/reports')} />} />
         {recent.map((s) => (
           <SessionCard key={s.id} session={s} onPress={() => router.push({ pathname: '/reports/[id]', params: { id: s.id } })} />
         ))}
@@ -158,7 +133,6 @@ function LinkText({ onPress }: { onPress: () => void }) {
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   avatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  demoBanner: { marginTop: Spacing.three, backgroundColor: 'transparent' },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   smallAction: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: Radius.md },
   metricGrid: { flexDirection: 'row', gap: Spacing.three },
